@@ -47,10 +47,14 @@
     <main>
 
         <!-- ===== HERO with search ===== -->
-        <section class="hero">
+        <section class="hero" id="hero">
+            <!-- Sparks drifting up like embers from a tandoor (home.js adds them) -->
+            <div class="embers" id="embers" aria-hidden="true"></div>
+
             <div class="hero-content">
-                <h1>Your cravings, delivered hot.</h1>
-                <p class="hero-text">Biryani, dosa, momos, chaat and more from Delhi's favourite kitchens, at your door in about 30 minutes.</p>
+                <p class="hero-open"><span class="live-dot"></span> Kitchens open till 3 AM</p>
+                <h1>Late-night cravings, sorted.</h1>
+                <p class="hero-text">Biryani at midnight, momos at 2 AM. Delhi's favourite kitchens, delivered hot to your door.</p>
 
                 <div class="search" role="search">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -62,23 +66,24 @@
                 <p class="hero-note">Try "paneer", "momos" or "Dosa Junction".</p>
             </div>
 
-            <!-- A sample receipt: decoration only, so screen readers skip it -->
-            <div class="hero-ticket" aria-hidden="true">
-                <div class="ticket-head">
-                    <span>Order #CC1042</span>
-                    <span class="ticket-time">Today, 8:15 PM</span>
+            <!-- The thali and receipt are decoration only, so screen readers skip them -->
+            <div class="hero-visual" aria-hidden="true">
+                <!-- Dishes fly in from off-screen into these bowls, then the plate spins -->
+                <div class="thali" id="thali">
+                    <div class="thali-plate">
+                        <div class="thali-spot spot-center"><img data-photo="biryani" alt=""></div>
+                        <!-- --angle places each bowl on a circle around the middle -->
+                        <div class="thali-spot" style="--angle: -135deg"><img data-photo="butter-chicken" alt=""></div>
+                        <div class="thali-spot" style="--angle: -45deg"><img data-photo="dal-makhani" alt=""></div>
+                        <div class="thali-spot" style="--angle: 45deg"><img data-photo="naan" alt=""></div>
+                        <div class="thali-spot" style="--angle: 135deg"><img data-photo="gulab-jamun" alt=""></div>
+                    </div>
                 </div>
-                <p class="ticket-from">Purani Dilli Rasoi</p>
-                <ul class="ticket-items">
-                    <li><span>Butter Chicken x1</span> <span>₹349</span></li>
-                    <li><span>Butter Naan x2</span> <span>₹118</span></li>
-                    <li><span>Gulab Jamun x1</span> <span>₹99</span></li>
-                </ul>
-                <div class="ticket-total">
-                    <span>Total</span>
-                    <span>₹566</span>
-                </div>
-                <p class="ticket-status"><span class="live-dot"></span> Arriving in 18 min</p>
+            </div>
+
+            <!-- A scooter rides across the bottom, leaving a dotted route behind it -->
+            <div class="rider-lane" aria-hidden="true">
+                <div class="rider-run"><span class="rider-scooter">🛵</span></div>
             </div>
         </section>
 
@@ -164,6 +169,26 @@
 
     </main>
 
+    <!-- ===== ONGOING ORDER: pops in from the right edge (home.js) ===== -->
+    <aside class="live-order" id="live-order" aria-label="Ongoing order">
+        <!-- Small tab on the screen edge, shown when the panel is tucked away -->
+        <button class="live-tab" id="live-tab" aria-expanded="false" aria-controls="live-panel">
+            <span class="live-dot"></span>
+            <span class="live-tab-text">1 live order</span>
+        </button>
+
+        <div class="live-panel" id="live-panel" aria-hidden="true">
+            <div class="live-panel-head">
+                <span class="live-label"><span class="live-dot"></span> <span id="live-title">Your order is live</span></span>
+                <button class="live-close" id="live-close" aria-label="Hide order">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <!-- The receipt is filled in by home.js each time the panel opens -->
+            <div class="live-body" id="live-body"></div>
+        </div>
+    </aside>
+
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="footer">
         <div class="footer-content">
@@ -180,7 +205,7 @@
             </div>
             <div class="footer-col">
                 <h2>About</h2>
-                <p>Open daily, 10 AM to 11 PM</p>
+                <p>Open daily, 11 AM to 3 AM</p>
                 <a href="credits.html">Photo credits</a>
             </div>
         </div>

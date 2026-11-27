@@ -8,11 +8,14 @@
 
 .track-hero {
     padding: 40px var(--page-padding) 48px;
-    background: var(--turmeric);
+    background: var(--night);
+    color: var(--on-night);
 }
 
+.track-hero :focus-visible { outline-color: var(--saffron); }
+
 .order-id {
-    color: var(--ink-soft);
+    color: var(--on-night-soft);
     font-weight: 500;
 }
 
@@ -36,13 +39,13 @@
     align-items: center;
     gap: 10px;
     margin-top: 16px;
-    color: var(--ink-soft);
     font-size: 0.9rem;
+    color: var(--on-night-soft);
 }
 
 .skip-btn {
     padding: 4px 12px;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--on-night-soft);
     border-radius: 999px;
     background: transparent;
     font-size: 0.85rem;
@@ -91,7 +94,7 @@
 
 .route-done {
     fill: none;
-    stroke: var(--chilli);
+    stroke: var(--ember);
     stroke-width: 5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -109,14 +112,14 @@
 }
 
 .rider > circle:not(.rider-ring) {
-    fill: var(--turmeric);
+    fill: var(--saffron);
     stroke: var(--ink);
     stroke-width: 2;
 }
 
 /* A soft ring that pulses around the rider */
 .rider-ring {
-    fill: var(--turmeric);
+    fill: var(--saffron);
     opacity: 0.35;
     transform-box: fill-box;
     transform-origin: center;
@@ -190,8 +193,8 @@
 }
 
 .stage.is-current .stage-dot {
-    border-color: var(--chilli);
-    box-shadow: 0 0 0 4px rgba(198, 47, 30, 0.15);
+    border-color: var(--ember);
+    box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
 }
 
 .stage.is-done { color: var(--ink); }
@@ -226,7 +229,7 @@
     height: 36px;
 }
 
-.star.is-on { color: var(--turmeric); }
+.star.is-on { color: var(--saffron); }
 
 .rate-actions {
     display: flex;

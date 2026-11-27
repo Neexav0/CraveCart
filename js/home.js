@@ -403,3 +403,273 @@ searchInput.addEventListener("keydown", function (event) {
 document.addEventListener("click", function (event) {
     if (!event.target.closest(".search")) closeResults();
 });
+
+
+// ===== 6. Hero animations =====
+// (This section is last because it uses searchInput, which is created in section 5.)
+
+// ----- Embers: little sparks floating up, each with its own size, speed and drift -----
+function makeEmbers() {
+    if (reduceMotion.matches) return;
+    let html = "";
+    for (let i = 0; i < 26; i++) {
+        const size = 2 + Math.random() * 4;
+        // CSS custom properties (--duration, --delay, --drift) give each spark its own timing
+        html += `<span class="ember ${i % 3 === 0 ? "is-gold" : ""}" style="
+            left: ${Math.random() * 100}%;
+            width: ${size}px;
+            height: ${size}px;
+            --duration: ${(3 + Math.random() * 4).toFixed(1)}s;
+            --delay: ${(Math.random() * 6).toFixed(1)}s;
+            --drift: ${Math.round((Math.random() - 0.5) * 120)}px"></span>`;
+    }
+    document.getElementById("embers").innerHTML = html;
+}
+makeEmbers();
+
+
+// ----- Thali: dishes fly in from off-screen, land in their bowls, then the plate spins -----
+const thali = document.getElementById("thali");
+const thaliDishes = Array.from(thali.querySelectorAll(".thali-spot img"));
+
+thaliDishes.forEach(function (img) {
+    img.src = photoSrc(img.dataset.photo);
+});
+
+function flyDishesIn() {
+    if (reduceMotion.matches) {
+        // No flying: just show the dishes in place, and don't spin
+        thaliDishes.forEach(function (img) { img.style.opacity = 1; });
+        return;
+    }
+
+    // Where each dish starts: just outside the edges of the hero, from different sides
+    const hero = document.getElementById("hero").getBoundingClientRect();
+    const startPoints = [
+        { x: hero.right + 120, y: hero.top - 80 },        // biryani: from the top right
+        { x: hero.left - 120, y: hero.top + 40 },          // butter chicken: from the left
+        { x: hero.right + 140, y: hero.top + hero.height * 0.5 },   // dal: from the right
+        { x: hero.left + hero.width * 0.6, y: hero.bottom + 140 },  // naan: from below
+        { x: hero.right + 100, y: hero.bottom + 60 }       // gulab jamun: from the bottom right
+    ];
+
+    let landed = 0;
+
+    thaliDishes.forEach(function (img, index) {
+        const bowl = img.getBoundingClientRect();
+        // How far the dish has to travel: from its start point to the centre of its bowl
+        const dx = startPoints[index].x - (bowl.left + bowl.width / 2);
+        const dy = startPoints[index].y - (bowl.top + bowl.height / 2);
+
+        const flight = img.animate(
+            [
+                { opacity: 1, transform: `translate(${dx}px, ${dy}px) rotate(-200deg) scale(1.3)` },
+                { opacity: 1, transform: "translate(0, 0) rotate(0) scale(1)" }
+            ],
+            // this curve overshoots a tiny bit at the end, so each dish "lands" with a bump
+            { duration: 900, delay: 400 + index * 180, easing: "cubic-bezier(0.22, 1.15, 0.36, 1)", fill: "both" }
+        );
+
+        flight.onfinish = function () {
+            img.style.opacity = 1;   // keep it visible...
+            flight.cancel();         // ...and remove the finished animation
+            landed++;
+            // When the last dish is in, the whole plate starts turning slowly
+            if (landed === thaliDishes.length) thali.classList.add("is-spinning");
+        };
+    });
+}
+
+// Wait for the photos to load, so they don't fly in as empty circles
+Promise.all(thaliDishes.map(function (img) {
+    return img.decode().catch(function () {});
+})).then(flyDishesIn);
+
+
+// ----- Ongoing order: a small panel that pops in from the right edge -----
+// If you have a real order on the way, it shows that one (with live status).
+// If not, it shows a sample order so you can see what it looks like.
+const liveOrder = document.getElementById("live-order");
+const livePanel = document.getElementById("live-panel");
+const liveTab = document.getElementById("live-tab");
+const liveBody = document.getElementById("live-body");
+
+const SAMPLE_ORDER = {
+    id: "CC1042",
+    restaurantId: "purani-dilli",
+    lines: [
+        { name: "Chicken Dum Biryani", qty: 1, price: 329 },
+        { name: "Butter Chicken", qty: 1, price: 349 },
+        { name: "Dal Makhani", qty: 1, price: 249 },
+        { name: "Butter Naan", qty: 2, price: 59 },
+        { name: "Gulab Jamun", qty: 1, price: 99 }
+    ],
+    bill: { toPay: 1144 },
+    isSample: true
+};
+
+// Same timing as the tracking page: the demo delivery takes 90 seconds
+function orderStatus(order) {
+    if (order.isSample) return { title: "Arriving in 18 min", progress: 0.6 };
+    const elapsed = (Date.now() - order.placedAt) / 1000;
+    const minutes = Math.max(1, Math.ceil((getRestaurant(order.restaurantId).time + 5) * (1 - elapsed / 90)));
+    if (elapsed < 4) return { title: "Order placed", progress: elapsed / 90 };
+    if (elapsed < 30) return { title: `Preparing, ${minutes} min away`, progress: elapsed / 90 };
+    return { title: `On the way, ${minutes} min away`, progress: elapsed / 90 };
+}
+
+function activeOrder() {
+    const order = getOrder();
+    if (order && (Date.now() - order.placedAt) / 1000 < 90) return order;
+    return SAMPLE_ORDER;
+}
+
+function renderLiveOrder() {
+    const order = activeOrder();
+    const status = orderStatus(order);
+    document.getElementById("live-title").textContent = order.isSample ? "Sample order" : "Your order is live";
+    liveTab.querySelector(".live-tab-text").textContent = order.isSample ? "Sample order" : "1 live order";
+
+    // --i gives each line its place, so CSS can print them one after another
+    liveBody.innerHTML = `
+        <div class="ticket-head">
+            <span>Order #${order.id}</span>
+            <span class="ticket-time">${getRestaurant(order.restaurantId).name}</span>
+        </div>
+        <ul class="ticket-items">
+            ${order.lines.map(function (line, index) {
+                return `<li style="--i: ${index}"><span>${line.name}${line.qty > 1 ? " x" + line.qty : ""}</span><span>${formatPrice(line.price * line.qty)}</span></li>`;
+            }).join("")}
+        </ul>
+        <div class="ticket-total" style="--i: ${order.lines.length}">
+            <span>Total</span>
+            <span id="live-total" data-value="0">${formatPrice(0)}</span>
+        </div>
+        <div class="live-status" style="--i: ${order.lines.length + 1}">
+            <span id="live-status-text">${status.title}</span>
+            <span class="live-progress"><span class="live-progress-bar" id="live-bar" style="transform: scaleX(${status.progress})"></span></span>
+        </div>
+        ${order.isSample
+            ? `<p class="live-note">Place an order and it shows up here, live.</p>`
+            : `<a class="btn btn-primary live-track" href="track.html">Track order</a>`}`;
+
+    // After the lines have printed, the total counts up
+    const total = document.getElementById("live-total");
+    setTimeout(function () {
+        animateNumber(total, order.bill.toPay, formatPrice, 700);
+    }, reduceMotion.matches ? 0 : 300 + order.lines.length * 160);
+}
+
+// Keep a real order's status and progress bar moving
+setInterval(function () {
+    const order = activeOrder();
+    const text = document.getElementById("live-status-text");
+    if (!text || order.isSample || !liveOrder.classList.contains("is-open")) return;
+    const status = orderStatus(order);
+    text.textContent = status.title;
+    document.getElementById("live-bar").style.transform = `scaleX(${status.progress})`;
+}, 1000);
+
+function openLivePanel() {
+    renderLiveOrder();     // render fresh each time, so the receipt prints again
+    liveOrder.classList.add("is-open");
+    liveOrder.classList.remove("is-collapsed");
+    liveTab.setAttribute("aria-expanded", "true");
+    livePanel.setAttribute("aria-hidden", "false");
+}
+
+function closeLivePanel() {
+    livePanel.style.transform = "";
+    livePanel.style.transition = "";
+    liveOrder.classList.remove("is-open");
+    liveOrder.classList.add("is-collapsed");   // the small tab slides in at the edge
+    liveTab.setAttribute("aria-expanded", "false");
+    livePanel.setAttribute("aria-hidden", "true");
+}
+
+liveTab.addEventListener("click", openLivePanel);
+document.getElementById("live-close").addEventListener("click", closeLivePanel);
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && liveOrder.classList.contains("is-open") && liveOrder.contains(document.activeElement)) {
+        closeLivePanel();
+        liveTab.focus();
+    }
+});
+
+// Pops in by itself shortly after the page loads
+setTimeout(openLivePanel, 1600);
+
+// Swipe (or drag) the panel to the right to tuck it away.
+// While dragging it follows your finger 1:1; let go far enough, or flick, and it closes.
+let liveDrag = null;
+
+livePanel.addEventListener("pointerdown", function (event) {
+    if (event.target.closest("button, a")) return;
+    liveDrag = { startX: event.clientX, startTime: performance.now(), x: 0 };
+    livePanel.setPointerCapture(event.pointerId);
+    livePanel.style.transition = "none";
+});
+
+livePanel.addEventListener("pointermove", function (event) {
+    if (!liveDrag) return;
+    const dx = event.clientX - liveDrag.startX;
+    liveDrag.x = dx > 0 ? dx : dx * 0.15;   // dragging left barely moves (rubber band)
+    livePanel.style.transform = `translateX(${liveDrag.x}px)`;
+});
+
+function endLiveDrag() {
+    if (!liveDrag) return;
+    const velocity = liveDrag.x / Math.max(performance.now() - liveDrag.startTime, 1);
+    const farEnough = liveDrag.x > livePanel.offsetWidth * 0.35;
+    const flicked = velocity > 0.5 && liveDrag.x > 20;
+    liveDrag = null;
+    livePanel.style.transition = "";
+    if (farEnough || flicked) {
+        closeLivePanel();
+    } else {
+        livePanel.style.transform = "";    // snap back
+    }
+}
+
+livePanel.addEventListener("pointerup", endLiveDrag);
+livePanel.addEventListener("pointercancel", endLiveDrag);
+
+
+// ----- Search box types its own examples, then deletes them -----
+const TYPING_EXAMPLES = ["Paneer tikka", "Momos at 2 AM", "Chole bhature", "Dosa Junction", "Butter chicken"];
+const DEFAULT_PLACEHOLDER = "Search for a dish or restaurant";
+
+function startTypingHint() {
+    if (reduceMotion.matches) return;
+    let exampleIndex = 0;
+    let letters = 0;
+    let deleting = false;
+
+    function tick() {
+        // Stop typing while the visitor is using the box
+        if (document.activeElement === searchInput || searchInput.value) {
+            searchInput.placeholder = DEFAULT_PLACEHOLDER;
+            setTimeout(tick, 600);
+            return;
+        }
+
+        const word = TYPING_EXAMPLES[exampleIndex];
+        letters += deleting ? -1 : 1;
+        searchInput.placeholder = "Search for " + word.slice(0, letters) + "|";
+
+        let wait = deleting ? 35 : 80;              // deleting is faster than typing
+        if (!deleting && letters === word.length) {
+            deleting = true;
+            wait = 1400;                            // pause on the full word
+        } else if (deleting && letters === 0) {
+            deleting = false;
+            exampleIndex = (exampleIndex + 1) % TYPING_EXAMPLES.length;
+            wait = 350;
+        }
+        setTimeout(tick, wait);
+    }
+
+    setTimeout(tick, 1200);
+}
+startTypingHint();

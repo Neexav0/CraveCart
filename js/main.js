@@ -38,7 +38,8 @@ function vegMarkHTML(isVeg) {
 }
 
 // Animate a number counting from its old value to a new one (used in the bill)
-function animateNumber(element, newValue, format) {
+// duration is optional: 400 milliseconds if you leave it out
+function animateNumber(element, newValue, format, duration) {
     const oldValue = Number(element.dataset.value || 0);
     element.dataset.value = newValue;
 
@@ -47,7 +48,7 @@ function animateNumber(element, newValue, format) {
         return;
     }
 
-    const duration = 400;
+    duration = duration || 400;
     const start = performance.now();
 
     function step(now) {

@@ -348,7 +348,7 @@
     padding: 6px 4px;
     border: none;
     background: none;
-    color: var(--chilli);
+    color: var(--ember-text);
     font-weight: 700;
 }
 
@@ -411,8 +411,8 @@
     padding: 18px 22px;
     border: none;
     border-radius: 14px;
-    background: var(--chilli);
-    color: var(--white);
+    background: var(--ember);
+    color: var(--night);
     font-size: 1.1rem;
     font-weight: 700;
     overflow: hidden;
@@ -429,7 +429,7 @@
 .hold-fill {
     position: absolute;
     inset: 0;
-    background: var(--chilli-dark);
+    background: var(--ember-deep);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 200ms var(--ease-out);     /* letting go: snaps back fast */
@@ -442,6 +442,7 @@
 
 .hold-btn.is-done {
     background: var(--leaf);
+    color: var(--white);
 }
 
 .hold-btn.is-done .hold-fill {

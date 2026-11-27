@@ -34,7 +34,7 @@ const COUPONS = {
 
 // Banners in the offers carousel on the Home page
 const OFFERS = [
-    { code: "CRAVE50", title: "50% off your first craving", text: "Up to ₹100 off on orders above ₹199", photo: "biryani", color: "chilli" },
+    { code: "CRAVE50", title: "50% off your first craving", text: "Up to ₹100 off on orders above ₹199", photo: "biryani", color: "ember" },
     { code: "FREEDEL", title: "Free delivery, no catch", text: "On every order above ₹149", photo: "masala-dosa", color: "leaf" },
     { code: "WELCOME100", title: "Flat ₹100 off big orders", text: "On orders above ₹399", photo: "pepperoni", color: "ink" }
 ];

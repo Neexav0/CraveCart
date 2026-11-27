@@ -5,8 +5,11 @@
 /* ----- Info at the top ----- */
 .rest-hero {
     padding: 20px var(--page-padding) 40px;
-    background: var(--turmeric);
+    background: var(--night);
+    color: var(--on-night);
 }
+
+.rest-hero :focus-visible { outline-color: var(--saffron); }
 
 .breadcrumb {
     display: flex;
@@ -14,7 +17,7 @@
     gap: 8px;
     margin-bottom: 24px;
     font-size: 0.9rem;
-    color: var(--ink-soft);
+    color: var(--on-night-soft);
 }
 
 .breadcrumb a { text-decoration: none; }
@@ -40,7 +43,7 @@
     font-weight: 500;
 }
 
-.rest-area { color: var(--ink-soft); }
+.rest-area { color: var(--on-night-soft); }
 
 .rest-facts {
     display: flex;
@@ -55,7 +58,7 @@
     gap: 6px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.7);
+    background: var(--night-raised);
     font-weight: 500;
 }
 
@@ -94,7 +97,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     object-fit: cover;
-    border: 8px solid var(--white);
+    border: 8px solid var(--night-raised);
     box-shadow: var(--shadow-paper);
 }
 
@@ -136,11 +139,11 @@ button.offer-pill:active { transform: scale(0.97); }
 }
 
 .offer-pill-main {
-    border-color: var(--chilli);
-    background: #FDF1EF;
+    border-color: var(--ember);
+    background: #FFF1EA;
 }
 
-.offer-pill-main strong { color: var(--chilli); font-size: 1.05rem; }
+.offer-pill-main strong { color: var(--ember-text); font-size: 1.05rem; }
 
 @media (hover: hover) {
     button.offer-pill:hover { border-color: var(--ink); }
@@ -258,7 +261,7 @@ button.offer-pill:active { transform: scale(0.97); }
     width: 100px;            /* JS stretches this with scaleX to fit each tab */
     height: 3px;
     border-radius: 3px;
-    background: var(--chilli);
+    background: var(--ember);
     transform-origin: left;
     transition: transform 300ms var(--ease-out);
 }
@@ -300,7 +303,7 @@ button.offer-pill:active { transform: scale(0.97); }
 }
 
 @keyframes highlight {
-    0%, 30% { background: var(--turmeric-soft); box-shadow: 0 0 0 12px var(--turmeric-soft); }
+    0%, 30% { background: var(--saffron-soft); box-shadow: 0 0 0 12px var(--saffron-soft); }
     100% { background: transparent; box-shadow: 0 0 0 12px transparent; }
 }
 
@@ -398,10 +401,10 @@ button.offer-pill:active { transform: scale(0.97); }
     margin: 0 auto;
     padding: 14px 20px;
     border-radius: 16px;
-    background: var(--leaf);
-    color: var(--white);
+    background: var(--night);
+    color: var(--on-night);
     text-decoration: none;
-    box-shadow: 0 12px 30px rgba(47, 107, 59, 0.4);
+    box-shadow: 0 12px 30px rgba(42, 20, 32, 0.45);
     transform: translateY(140%);        /* hidden below the screen */
     transition: transform 500ms var(--ease-drawer);
 }
@@ -433,7 +436,8 @@ button.offer-pill:active { transform: scale(0.97); }
     gap: 8px;
     padding: 8px 14px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--ember);
+    color: var(--night);
     font-weight: 600;
 }
 

@@ -1,7 +1,7 @@
 /* =========================================================
    CraveCart - shared styles (used on every page)
-   Look: an Indian spice market - turmeric yellow, chai brown,
-   chilli red and curry-leaf green.
+   Look: "Midnight tandoor" - deep plum night, glowing ember orange,
+   saffron, receipt-paper cream, plus curry-leaf green for veg.
    Each page also has its own file: home.css, restaurant.css, cart.css, track.css
    ========================================================= */
 
@@ -10,16 +10,24 @@
 
 /* ----- 1. Variables ----- */
 :root {
-    --turmeric: #F5B700;
-    --turmeric-soft: #FFF3CC;
-    --ink: #2B1B17;            /* main text, a dark chai brown */
-    --ink-soft: #5F4A43;       /* secondary text */
-    --chilli: #C62F1E;
-    --chilli-dark: #A92616;
+    --night: #2A1420;          /* deep plum: header, hero bands, footer */
+    --night-raised: #3D2232;   /* slightly lighter plum for things on the night bands */
+    --on-night: #FFE9DA;       /* text on the night colour */
+    --on-night-soft: #D2BAC4;  /* softer text on the night colour */
+    --ember: #FF6B35;          /* glowing coal orange: main buttons */
+    --ember-hover: #FF8552;
+    --ember-deep: #E2531E;
+    --ember-text: #B8410F;     /* darker ember, readable as text on light backgrounds */
+    --saffron: #FFB627;        /* small highlights: stars, badges */
+    --saffron-soft: #FFF0D6;
+    --paper: #FFF8EE;          /* receipt paper */
+    --ink: #2A1420;            /* main text (same plum as the night) */
+    --ink-soft: #6A5560;       /* secondary text */
+    --chilli: #C62F1E;         /* non-veg symbol and error messages */
     --leaf: #2F6B3B;
     --leaf-tint: #E9F0E6;
-    --line: #E8E0D9;
-    --surface: #FAF7F4;        /* light background behind panels */
+    --line: #ECE2E5;
+    --surface: #FAF6F7;        /* light background behind panels */
     --white: #FFFFFF;
 
     --page-padding: max(20px, calc((100% - 1200px) / 2));
@@ -140,8 +148,8 @@ button {
 }
 
 .btn-primary {
-    background: var(--chilli);
-    color: var(--white);
+    background: var(--ember);
+    color: var(--night);
 }
 
 .btn-outline {
@@ -150,7 +158,7 @@ button {
 }
 
 @media (hover: hover) {
-    .btn-primary:hover { background: var(--chilli-dark); }
+    .btn-primary:hover { background: var(--ember-hover); }
     .btn-outline:hover { background: var(--ink); color: var(--white); }
 }
 
@@ -184,12 +192,18 @@ button {
     gap: 24px;
     height: var(--header-height);
     padding: 0 var(--page-padding);
-    background: var(--white);
+    background: var(--night);
+    color: var(--on-night);
     transition: box-shadow 200ms ease;
 }
 
 .site-header.is-scrolled {
-    box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(43, 27, 23, 0.06);
+    box-shadow: 0 8px 24px rgba(42, 20, 32, 0.35);
+}
+
+/* On the dark header, the keyboard outline is saffron so you can see it */
+.site-header :focus-visible {
+    outline-color: var(--saffron);
 }
 
 .logo {
@@ -199,7 +213,7 @@ button {
     flex-shrink: 0;
 }
 
-.logo span { color: var(--chilli); }
+.logo span { color: var(--ember); }
 
 /* Location picker */
 .location {
@@ -218,7 +232,7 @@ button {
     transition: background-color 150ms ease;
 }
 
-.location-btn .icon { color: var(--chilli); }
+.location-btn .icon { color: var(--ember); }
 
 .location-text {
     display: flex;
@@ -228,7 +242,7 @@ button {
 
 .location-label {
     font-size: 0.8rem;
-    color: var(--ink-soft);
+    color: var(--on-night-soft);
 }
 
 .location-text strong {
@@ -240,7 +254,7 @@ button {
 .chevron { transition: transform 200ms var(--ease-out); }
 
 @media (hover: hover) {
-    .location-btn:hover { background: var(--surface); }
+    .location-btn:hover { background: var(--night-raised); }
 }
 
 /* The dropdown grows out of the button (top left), not from its centre */
@@ -255,6 +269,7 @@ button {
     border-radius: 12px;
     background: var(--white);
     box-shadow: var(--shadow-float);
+    color: var(--ink);
     transform-origin: top left;
     opacity: 0;
     transform: scale(0.96) translateY(-4px);
@@ -296,10 +311,10 @@ button {
     transition: border-color 150ms ease;
 }
 
-.nav-links a[aria-current="page"] { border-bottom-color: var(--chilli); }
+.nav-links a[aria-current="page"] { border-bottom-color: var(--ember); }
 
 @media (hover: hover) {
-    .nav-links a:hover { border-bottom-color: var(--turmeric); }
+    .nav-links a:hover { border-bottom-color: var(--saffron); }
 }
 
 /* Cart button with the count badge */
@@ -310,8 +325,8 @@ button {
     gap: 8px;
     padding: 10px 18px;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--white);
+    background: var(--ember);
+    color: var(--night);
     font-weight: 600;
     text-decoration: none;
     transition: transform 160ms var(--ease-out), background-color 150ms ease;
@@ -320,7 +335,7 @@ button {
 .cart-btn:active { transform: scale(0.97); }
 
 @media (hover: hover) {
-    .cart-btn:hover { background: var(--chilli); }
+    .cart-btn:hover { background: var(--ember-hover); }
 }
 
 .cart-count {
@@ -330,8 +345,8 @@ button {
     height: 22px;
     padding: 0 6px;
     border-radius: 999px;
-    background: var(--turmeric);
-    color: var(--ink);
+    background: var(--night);
+    color: var(--saffron);
     font-size: 0.8rem;
     font-weight: 700;
 }
@@ -343,7 +358,7 @@ button {
     place-items: center;
     border: none;
     border-radius: 50%;
-    background: var(--surface);
+    background: var(--night-raised);
 }
 
 
@@ -495,7 +510,7 @@ button {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    background: var(--turmeric-soft);
+    background: var(--saffron-soft);
     font-size: 3.5rem;
 }
 
@@ -718,8 +733,8 @@ body.has-cart-bar .toast { bottom: 100px; }
 /* ----- 11. Footer ----- */
 .footer {
     padding: 48px var(--page-padding) 24px;
-    background: var(--ink);
-    color: #EADCD5;
+    background: var(--night);
+    color: var(--on-night-soft);
 }
 
 .footer-content {
@@ -729,14 +744,14 @@ body.has-cart-bar .toast { bottom: 100px; }
 }
 
 .footer .logo { color: var(--white); }
-.footer .logo span { color: var(--turmeric); }
+.footer .logo span { color: var(--ember); }
 
 .footer h2 {
     font-family: "Hind", system-ui, sans-serif;
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 12px;
-    color: var(--turmeric);
+    color: var(--saffron);
 }
 
 .footer-col a,
@@ -746,10 +761,10 @@ body.has-cart-bar .toast { bottom: 100px; }
     text-decoration: none;
 }
 
-.footer :focus-visible { outline-color: var(--turmeric); }
+.footer :focus-visible { outline-color: var(--saffron); }
 
 @media (hover: hover) {
-    .footer-col a:hover { color: var(--turmeric); }
+    .footer-col a:hover { color: var(--saffron); }
 }
 
 .copyright {
@@ -788,8 +803,8 @@ body.has-cart-bar .toast { bottom: 100px; }
         flex-direction: column;
         gap: 4px;
         padding: 12px var(--page-padding) 20px;
-        background: var(--white);
-        box-shadow: 0 12px 24px rgba(43, 27, 23, 0.1);
+        background: var(--night);
+        box-shadow: 0 12px 24px rgba(42, 20, 32, 0.35);
         transform-origin: top;
         opacity: 0;
         transform: translateY(-8px);
@@ -858,6 +873,7 @@ body.has-cart-bar .toast { bottom: 100px; }
     *::after {
         transition-duration: 1ms !important;
         animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;   /* loops play once and stop, instead of flashing */
         scroll-behavior: auto !important;
     }
 }

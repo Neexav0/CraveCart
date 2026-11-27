@@ -2,33 +2,149 @@
    home.css - styles only used on the Home page
    ========================================================= */
 
-/* ----- Hero ----- */
+/* ----- Hero: "Midnight tandoor" ----- */
 .hero {
+    position: relative;
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 48px;
-    padding: 64px var(--page-padding) 80px;
-    background: var(--turmeric);
+    gap: 40px;
+    padding: 56px var(--page-padding) 112px;   /* extra space at the bottom for the rider */
+    background: var(--night);
+    color: var(--on-night);
+    overflow: hidden;          /* embers and the rider stay inside the hero */
+}
+
+.hero :focus-visible { outline-color: var(--saffron); }
+
+.hero-content,
+.hero-visual {
+    position: relative;
+    z-index: 1;                /* above the embers */
+}
+
+.hero-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--night-raised);
+    color: var(--saffron);
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
 .hero h1 {
-    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    font-size: clamp(2.75rem, 6.5vw, 5rem);
     line-height: 1.02;
     margin-bottom: 18px;
 }
 
 .hero-text {
     font-size: 1.15rem;
-    max-width: 46ch;
+    max-width: 44ch;
     margin-bottom: 28px;
+    color: var(--on-night-soft);
 }
 
 .hero-note {
     margin-top: 12px;
     font-size: 0.95rem;
-    color: var(--ink-soft);
+    color: var(--on-night-soft);
 }
+
+/* ----- Embers: sparks drifting up (home.js creates them) ----- */
+.embers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ember {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 8px 2px rgba(255, 107, 53, 0.6);    /* a soft glow like a real spark */
+    opacity: 0;
+    animation: ember-rise var(--duration) ease-out var(--delay) infinite;
+}
+
+.ember.is-gold {
+    background: var(--saffron);
+    box-shadow: 0 0 8px 2px rgba(255, 182, 39, 0.5);
+}
+
+@keyframes ember-rise {
+    0% { opacity: 0; transform: translate(0, 0) scale(1); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--drift), -420px) scale(0.4); }
+}
+
+/* ----- The thali (plate) on the right ----- */
+.hero-visual {
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+}
+
+.thali {
+    width: 380px;
+    height: 380px;
+}
+
+/* Once every dish has landed, home.js adds this class and the plate turns slowly, forever */
+.thali.is-spinning {
+    animation: thali-spin 40s linear infinite;
+}
+
+@keyframes thali-spin {
+    to { transform: rotate(360deg); }
+}
+
+.thali-plate {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #4A2A3C 0 58%, #5A3349 58% 63%, #3D2232 63%);   /* plate with a raised rim */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 6px #6A3E56;
+}
+
+/* Each bowl spot sits on a circle around the middle: rotate, push out, rotate back */
+.thali-spot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 98px;
+    height: 98px;
+    margin: -49px 0 0 -49px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 233, 218, 0.25);     /* an empty bowl waiting for food */
+    transform: rotate(var(--angle)) translate(118px) rotate(calc(-1 * var(--angle)));
+}
+
+.thali-spot.spot-center {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    transform: none;
+}
+
+.thali-spot img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #6A3E56;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    opacity: 0;                /* home.js flies each dish in */
+    -webkit-user-drag: none;
+}
+
+
 
 /* ----- Search box + suggestions ----- */
 .search {
@@ -117,7 +233,7 @@
 }
 
 .search-option mark {
-    background: var(--turmeric-soft);
+    background: var(--saffron-soft);
     color: inherit;
     border-radius: 3px;
 }
@@ -135,36 +251,142 @@
     color: var(--ink-soft);
 }
 
-/* ----- The receipt in the hero ----- */
-.hero-ticket {
-    justify-self: end;
-    width: 100%;
-    max-width: 340px;
-    padding: 24px;
-    background: var(--white);
-    border-radius: 4px;
-    box-shadow: var(--shadow-paper);
-    transform: rotate(2deg);
-    animation: print-in 700ms var(--ease-out) 200ms both;
+/* ----- Ongoing order: side panel that pops in from the right edge ----- */
+.live-order {
+    position: fixed;
+    right: 16px;
+    bottom: 24px;
+    z-index: 45;
 }
 
-/* Plays once on load: the receipt drops in as if it was just printed */
-@keyframes print-in {
-    from {
-        opacity: 0;
-        transform: translateY(-28px) rotate(2deg);
-        clip-path: inset(0 0 100% 0);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) rotate(2deg);
-        clip-path: inset(0 0 0 0);
-    }
+.live-panel {
+    width: 290px;
+    padding: 16px 18px 18px;
+    border-radius: 16px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.95rem;
+    box-shadow: 0 24px 50px rgba(42, 20, 32, 0.4);
+    touch-action: pan-y;              /* we handle sideways drags ourselves */
+    user-select: none;
+    /* Closed: pushed off the right edge of the screen */
+    transform: translateX(calc(100% + 32px));
+    visibility: hidden;
+    transition: transform 500ms var(--ease-drawer), visibility 0s 500ms;
+}
+
+.live-order.is-open .live-panel {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 500ms var(--ease-drawer), visibility 0s;
+}
+
+.live-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.live-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--leaf);
+    font-weight: 700;
+}
+
+.live-close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+/* The small tab on the edge, shown only when the panel is tucked away */
+.live-tab {
+    position: absolute;
+    right: -16px;                      /* sticks to the screen edge */
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px 12px 16px;
+    border: none;
+    border-radius: 999px 0 0 999px;
+    background: var(--night);
+    color: var(--saffron);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(42, 20, 32, 0.35);
+    transform: translateX(110%);       /* hidden off the edge */
+    transition: transform 300ms var(--ease-out);
+}
+
+.live-order.is-collapsed .live-tab {
+    transform: translateX(0);
+}
+
+.live-tab .live-dot { background: var(--saffron); }
+
+/* Receipt lines print one after another. --i is each line's number, set by home.js */
+.live-order.is-open .ticket-items li,
+.live-order.is-open .ticket-total,
+.live-order.is-open .live-status {
+    animation: line-in 300ms var(--ease-out) both;
+    animation-delay: calc(300ms + var(--i) * 160ms);
+}
+
+@keyframes line-in {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+.live-status {
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--leaf);
+}
+
+.live-progress {
+    display: block;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: var(--leaf-tint);
+    overflow: hidden;
+}
+
+.live-progress-bar {
+    display: block;
+    height: 100%;
+    background: var(--leaf);
+    transform-origin: left;
+    transition: transform 1s linear;
+}
+
+.live-note {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+}
+
+.live-track {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+}
+
+.ticket-total span:last-child {
+    font-variant-numeric: tabular-nums;   /* the total counts up without wobbling */
 }
 
 .ticket-head {
     display: flex;
     justify-content: space-between;
+    gap: 8px;
     font-weight: 600;
 }
 
@@ -173,15 +395,12 @@
     font-weight: 400;
 }
 
-.ticket-from {
-    padding-bottom: 12px;
-    margin-bottom: 8px;
-    border-bottom: 2px dashed var(--line);
-    color: var(--ink-soft);
-    font-size: 0.95rem;
+.ticket-items {
+    list-style: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 2px dashed var(--line);
 }
-
-.ticket-items { list-style: none; }
 
 .ticket-items li,
 .ticket-total {
@@ -198,19 +417,6 @@
     font-size: 1.15rem;
 }
 
-.ticket-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--leaf-tint);
-    color: var(--leaf);
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
 /* A soft pulsing dot meaning "live" */
 .live-dot {
     width: 8px;
@@ -222,6 +428,45 @@
 
 @keyframes pulse {
     50% { opacity: 0.3; }
+}
+
+.hero-open .live-dot { background: var(--saffron); }
+
+
+/* ----- Rider dash along the bottom of the hero ----- */
+/* The whole "run" slides in from the left. The scooter sits at its right end and the
+   dotted line is the run's bottom border, so the route appears behind the scooter. */
+.rider-lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    height: 40px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.rider-run {
+    position: absolute;
+    inset: 0;
+    border-bottom: 3px dotted rgba(255, 182, 39, 0.55);
+    animation: rider-dash 8s cubic-bezier(0.45, 0, 0.25, 1) 1.5s infinite both;
+}
+
+.rider-scooter {
+    position: absolute;
+    right: -8px;
+    bottom: -4px;
+    font-size: 30px;
+    line-height: 1;
+    transform: scaleX(-1);     /* the scooter emoji faces left; flip it to ride right */
+}
+
+@keyframes rider-dash {
+    0% { transform: translateX(-100%); opacity: 1; }
+    65% { transform: translateX(0); opacity: 1; }
+    80% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(0); opacity: 0; }
 }
 
 
@@ -251,7 +496,7 @@
     height: 124px;
     padding: 6px;
     border-radius: 50%;
-    background: var(--turmeric-soft);   /* like a plate under the food */
+    background: var(--saffron-soft);   /* like a plate under the food */
     transition: transform 200ms var(--ease-out);
 }
 
@@ -288,9 +533,11 @@
     color: var(--white);
 }
 
-.offer-chilli { background: var(--chilli); }
+.offer-ember { background: var(--ember); color: var(--night); }
+.offer-ember .offer-code { border-color: rgba(42, 20, 32, 0.4); background: rgba(42, 20, 32, 0.08); color: var(--night); }
+.offer-ember .offer-copy { background: var(--night); color: var(--on-night); }
 .offer-leaf { background: var(--leaf); }
-.offer-ink { background: var(--ink); }
+.offer-ink { background: var(--night); }
 
 .offer-text {
     position: relative;
@@ -545,16 +792,21 @@
 /* ----- Phones and tablets ----- */
 @media (max-width: 860px) {
     .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding-top: 40px;
-        padding-bottom: 56px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-top: 32px;
+        padding-bottom: 96px;
     }
 
-    .hero-ticket {
-        justify-self: start;
-        max-width: 320px;
-    }
+    /* Phones: a smaller plate under the text */
+    .hero-visual { min-height: 0; }
+    .thali { width: 290px; height: 290px; }
+    .thali-spot { width: 78px; height: 78px; margin: -39px 0 0 -39px; transform: rotate(var(--angle)) translate(90px) rotate(calc(-1 * var(--angle))); }
+    .thali-spot.spot-center { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+
+    /* The order panel is a little narrower on phones */
+    .live-order { right: 12px; bottom: 16px; }
+    .live-panel { width: min(290px, calc(100vw - 24px)); font-size: 0.9rem; }
 
     .carousel-arrows { display: none; }    /* phones swipe instead */
 
