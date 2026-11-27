@@ -1,12 +1,859 @@
-/* ===== CraveCart - Main Stylesheet ===== */
+/* =========================================================
+   CraveCart - Main Stylesheet
+   Look: an Indian spice market - turmeric yellow, chai brown,
+   chilli red and curry-leaf green.
+   ========================================================= */
 
-/* Reset: remove the browser's default spacing and make sizes easier to control */
+/* ----- Fonts from Google Fonts -----
+   Rozha One = big poster-style headings (designed by an Indian type foundry)
+   Hind      = clean, easy-to-read text for everything else */
+@import url("https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap");
+
+
+/* ----- 1. Variables: colours and values we reuse everywhere ----- */
+:root {
+    --turmeric: #F5B700;   /* hero + page header background */
+    --ink: #2B1B17;        /* main text colour (a dark chai brown) */
+    --ink-soft: #5A4038;   /* softer text */
+    --chilli: #C62F1E;     /* main buttons, active links */
+    --chilli-dark: #A92616;
+    --leaf: #2F6B3B;       /* veg mark, success message */
+    --leaf-tint: #E9F0E6;  /* light green section background */
+    --line: #E6DDD6;       /* borders and dividers */
+    --white: #FFFFFF;
+
+    /* Space on the left and right of the page.
+       At least 20px, but on wide screens it grows so content stays 1120px wide. */
+    --page-padding: max(20px, calc((100% - 1120px) / 2));
+
+    /* A strong "ease-out" curve: starts fast, ends gently. Feels responsive. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+
+/* ----- 2. Reset and base styles ----- */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box;   /* width now includes padding and border */
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Hind", system-ui, sans-serif;
+    font-size: 1.0625rem;     /* 17px */
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
+}
+
+h1, h2 {
+    font-family: "Rozha One", Georgia, serif;
+    font-weight: 400;         /* Rozha One only has one weight */
+    line-height: 1.1;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Buttons and form fields don't use the page font by default - this fixes that */
+button, input, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* Elements with the "hidden" attribute must stay hidden, even if a class gives them a display value */
+[hidden] {
+    display: none !important;
+}
+
+/* A clear outline when you move around the page with the Tab key */
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+
+/* ----- 3. Buttons ----- */
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border: 2px solid transparent;
+    border-radius: 999px;     /* fully rounded ends (pill shape) */
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out),
+                background-color 150ms ease,
+                color 150ms ease;
+}
+
+/* Shrinks slightly while pressed, so the button feels like it reacts */
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: var(--chilli);
+    color: var(--white);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.btn-small {
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    background: var(--ink);
+    color: var(--white);
+}
+
+.btn-full {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* Hover effects only on devices with a real mouse (on phones, a tap would trigger them by mistake) */
+@media (hover: hover) {
+    .btn-primary:hover { background: var(--chilli-dark); }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+    .btn-small:hover   { background: var(--chilli); }
+}
+
+
+/* ----- 4. Navbar ----- */
+.navbar {
+    position: sticky;         /* stays at the top while you scroll */
+    top: 0;
+    z-index: 10;              /* sits above the page content */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px var(--page-padding);
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-family: "Rozha One", Georgia, serif;
+    font-size: 1.75rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--chilli);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 3px solid transparent;
+    transition: border-color 150ms ease;
+}
+
+/* The link for the page you are on */
+.nav-links a.active {
+    border-bottom-color: var(--chilli);
+}
+
+/* The Cart link looks like a small dark button */
+.nav-links .cart-link {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--white);
+    transition: background-color 150ms ease;
+}
+
+.nav-links .cart-link.active {
+    background: var(--chilli);
+}
+
+@media (hover: hover) {
+    .nav-links a:hover { border-bottom-color: var(--turmeric); }
+    .nav-links .cart-link:hover { background: var(--chilli); }
+}
+
+/* Hamburger button - hidden on big screens, shown on phones (see section 12) */
+.menu-toggle {
+    display: none;
+    padding: 2px 12px;
+    font-size: 1.5rem;
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* ----- 5. Shared section styles ----- */
+.section {
+    padding: 72px var(--page-padding);
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);   /* grows with the screen, between 2rem and 2.75rem */
+    margin-bottom: 32px;
+}
+
+/* Yellow banner at the top of Menu, Cart and Contact */
+.page-header {
+    padding: 56px var(--page-padding) 48px;
+    background: var(--turmeric);
+}
+
+.page-header h1 {
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 1.15rem;
+    max-width: 60ch;          /* ch = width of one character; keeps lines easy to read */
+}
+
+
+/* ----- 6. Home: hero ----- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 72px var(--page-padding) 88px;
+    background: var(--turmeric);
+}
+
+.hero h1 {
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    line-height: 1.02;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-size: 1.15rem;
+    max-width: 46ch;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-note {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+}
+
+/* The order receipt on the right of the hero */
+.hero-ticket {
+    justify-self: end;
+    width: 100%;
+    max-width: 330px;
+    padding: 24px;
+    background: var(--white);
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(43, 27, 23, 0.2);
+    transform: rotate(2deg);  /* slightly tilted, like a real slip of paper */
+    /* Plays once when the page loads: the receipt drops in as if it was just printed */
+    animation: print-in 600ms var(--ease-out) 200ms both;
+}
+
+@keyframes print-in {
+    from {
+        opacity: 0;
+        transform: translateY(-24px) rotate(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(2deg);
+    }
+}
+
+.ticket-head {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 2px dashed var(--line);
+    font-weight: 600;
+}
+
+.ticket-head span {
+    color: var(--ink-soft);
+    font-weight: 400;
+}
+
+.ticket-items {
+    list-style: none;
+}
+
+.ticket-items li,
+.ticket-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+
+.ticket-total {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--line);
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+
+.ticket-status {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--leaf-tint);
+    color: var(--leaf);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+
+/* ----- 7. Home: categories (round "plates") ----- */
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.category-icon {
+    display: grid;
+    place-items: center;      /* centres the emoji inside the circle */
+    width: 104px;
+    height: 104px;
+    border: 2px solid var(--line);
+    border-radius: 50%;       /* turns the square into a circle */
+    background: var(--white);
+    font-size: 2.75rem;
+    transition: border-color 150ms ease;
+}
+
+@media (hover: hover) {
+    .category-card:hover .category-icon { border-color: var(--turmeric); }
+}
+
+
+/* ----- 8. Dish cards (Home specials + Menu page) ----- */
+.specials {
+    background: var(--leaf-tint);
+}
+
+.specials-grid,
+.menu-grid {
+    display: grid;
+    /* As many 260px+ columns as fit on the screen */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.dish-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;         /* keeps the image inside the rounded corners */
+}
+
+.dish-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;      /* every photo gets the same shape */
+    object-fit: cover;        /* fills the box without stretching */
+    background: var(--leaf-tint);
+}
+
+.dish-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 8px;
+    padding: 18px;
+}
+
+.dish-info p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+.dish-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;         /* pushes price + button to the bottom of the card */
+    padding-top: 8px;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Used by menu.js in step 4: rating and the veg / non-veg symbol */
+.dish-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+/* The square-with-a-dot symbol printed on Indian food packets */
+.veg-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--leaf);
+}
+
+.veg-mark::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--leaf);
+}
+
+.veg-mark.non-veg {
+    border-color: var(--chilli);
+}
+
+.veg-mark.non-veg::after {
+    background: var(--chilli);
+}
+
+
+/* ----- 9. Home: how it works ----- */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.step {
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+}
+
+.step-number {
+    display: block;
+    font-family: "Rozha One", Georgia, serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--chilli);
+    margin-bottom: 8px;
+}
+
+.step h3 {
+    margin-bottom: 6px;
+}
+
+.step p {
+    color: var(--ink-soft);
+}
+
+
+/* ----- 10. Menu page: search + filters ----- */
+.search-box input {
+    width: 100%;
+    max-width: 520px;
+    padding: 14px 22px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+}
+
+.search-box input:focus {
+    border-color: var(--ink);
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 36px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out),
+                background-color 150ms ease,
+                border-color 150ms ease;
+}
+
+.filter-btn:active {
+    transform: scale(0.97);
+}
+
+.filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+}
+
+@media (hover: hover) {
+    .filter-btn:hover { border-color: var(--ink); }
+}
+
+.no-results {
+    padding: 40px 0;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+}
+
+
+/* ----- 11. Cart page ----- */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;   /* item list | summary */
+    align-items: start;
+    gap: 40px;
+}
+
+/* One row per item - created by cart.js in step 4 */
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--leaf-tint);
+}
+
+.cart-item h3 {
+    font-size: 1.05rem;
+}
+
+.item-price {
+    color: var(--ink-soft);
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out), border-color 150ms ease;
+}
+
+.qty-btn:active {
+    transform: scale(0.92);
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--chilli);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.cart-empty p {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+}
+
+/* The order summary looks like the receipt in the hero */
+.cart-summary {
+    position: sticky;
+    top: 96px;                /* stays in view below the navbar while scrolling */
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(43, 27, 23, 0.12);
+}
+
+.cart-summary h2 {
+    font-size: 1.75rem;
+    margin-bottom: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 2px dashed var(--line);
+}
+
+.summary-total {
+    border-bottom: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cart-summary .btn {
+    margin-top: 12px;
+}
+
+
+/* ----- 12. Contact page: form ----- */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+    gap: 48px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.form-group textarea {
+    resize: vertical;         /* can only be made taller, not wider */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--ink);
+}
+
+/* form.js adds this class to a field with a mistake (step 4) */
+.form-group .input-error {
+    border-color: var(--chilli);
+}
+
+.error-message {
+    display: block;
+    margin-top: 6px;
+    color: var(--chilli);
+    font-size: 0.9rem;
+}
+
+.success-message {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--leaf-tint);
+    color: var(--leaf);
+    font-weight: 600;
+}
+
+.contact-info {
+    padding: 28px;
+    border-radius: 12px;
+    background: var(--leaf-tint);
+}
+
+.contact-info h2 {
+    font-size: 1.75rem;
+    margin-bottom: 12px;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+}
+
+
+/* ----- 13. Footer ----- */
+.footer {
+    padding: 56px var(--page-padding) 24px;
+    background: var(--ink);
+    color: #EADCD5;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 32px;
+}
+
+.footer .logo {
+    color: var(--white);
+}
+
+.footer .logo span {
+    color: var(--turmeric);
+}
+
+.footer h4 {
+    margin-bottom: 12px;
+    color: var(--turmeric);
+    font-size: 1rem;
+}
+
+.footer-col a,
+.footer-col p {
+    display: block;
+    margin-bottom: 8px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer :focus-visible {
+    outline-color: var(--turmeric);   /* dark outline would be invisible on the dark footer */
+}
+
+@media (hover: hover) {
+    .footer-col a:hover { color: var(--turmeric); }
+}
+
+.copyright {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.875rem;
+    color: #BFA9A0;
+}
+
+
+/* ----- 14. Tablets and phones (screens 768px wide or less) ----- */
+@media (max-width: 768px) {
+
+    /* Show the hamburger, hide the links until it is clicked */
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;            /* just below the navbar */
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px var(--page-padding) 24px;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+    }
+
+    /* main.js adds the "open" class when the hamburger is clicked (step 4) */
+    .nav-links.open {
+        display: flex;
+    }
+
+    .section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    /* Two-column layouts become one column */
+    .hero,
+    .cart-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 48px;
+        padding-bottom: 64px;
+    }
+
+    .hero-ticket {
+        justify-self: start;
+    }
+
+    .steps-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+    .cart-item {
+        grid-template-columns: 64px 1fr;
+    }
+
+    .cart-item img {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+
+/* ----- 15. Reduced motion -----
+   Some people turn off animations in their device settings
+   (motion can make them feel dizzy). We respect that. */
+@media (prefers-reduced-motion: reduce) {
+    .hero-ticket {
+        animation: none;
+    }
+
+    .btn,
+    .filter-btn,
+    .qty-btn {
+        transition: none;
+    }
 }
