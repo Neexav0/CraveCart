@@ -1,0 +1,12 @@
+/* ===== CraveCart - Main Stylesheet ===== */
+
+/* Reset: remove the browser's default spacing and make sizes easier to control */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
