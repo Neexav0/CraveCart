@@ -8,7 +8,87 @@
 </head>
 <body>
 
-    <h1>CraveCart - Cart</h1>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Crave<span>Cart</span></a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
+        <nav class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link active">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== PAGE HEADER ===== -->
+        <section class="page-header">
+            <h1>Your Cart</h1>
+            <p>Check your items before you place the order.</p>
+        </section>
+
+        <section class="section cart-layout">
+
+            <!-- ===== LEFT SIDE: list of items ===== -->
+            <div class="cart-items-box">
+
+                <!-- Empty on purpose: cart.js will add one row per item here -->
+                <div id="cart-items"></div>
+
+                <!-- Shown by JS only when the cart has no items -->
+                <div class="cart-empty" id="cart-empty" hidden>
+                    <p>Your cart is empty.</p>
+                    <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+                </div>
+            </div>
+
+            <!-- ===== RIGHT SIDE: order summary ===== -->
+            <aside class="cart-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹<span id="subtotal">0</span></span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery fee</span>
+                    <span>₹<span id="delivery-fee">0</span></span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>₹<span id="total">0</span></span>
+                </div>
+                <a href="contact.html" class="btn btn-primary btn-full">Proceed to Checkout</a>
+                <button class="btn btn-outline btn-full" id="clear-cart">Clear Cart</button>
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo">Crave<span>Cart</span></a>
+                <p>Good food, delivered fast.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>+91 98765 43210</p>
+                <p>hello@cravecart.com</p>
+                <p>Open daily: 10 AM - 11 PM</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 CraveCart. Made as a web development capstone project.</p>
+    </footer>
 
     <script src="js/main.js"></script>
     <script src="js/cart.js"></script>

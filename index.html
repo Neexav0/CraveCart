@@ -8,7 +8,155 @@
 </head>
 <body>
 
-    <h1>CraveCart - Home</h1>
+    <!-- ===== NAVBAR (same on every page) ===== -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Crave<span>Cart</span></a>
+
+        <!-- Hamburger button: only shown on small screens (CSS), opens the menu (JS) -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO: the big banner at the top ===== -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-tag">Fresh &bull; Fast &bull; Delicious</p>
+                <h1>Your cravings, delivered hot.</h1>
+                <p>Pizzas, burgers, Indian favourites and desserts from the best kitchens in town, ready in 30 minutes.</p>
+                <div class="hero-buttons">
+                    <a href="menu.html" class="btn btn-primary">Order Now</a>
+                    <a href="#specials" class="btn btn-outline">Today's Specials</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CATEGORIES ===== -->
+        <section class="section categories">
+            <h2 class="section-title">Explore Categories</h2>
+            <div class="category-grid">
+                <a href="menu.html" class="category-card">
+                    <span class="category-icon">🍕</span>
+                    <p>Pizza</p>
+                </a>
+                <a href="menu.html" class="category-card">
+                    <span class="category-icon">🍔</span>
+                    <p>Burgers</p>
+                </a>
+                <a href="menu.html" class="category-card">
+                    <span class="category-icon">🍛</span>
+                    <p>Indian</p>
+                </a>
+                <a href="menu.html" class="category-card">
+                    <span class="category-icon">🍰</span>
+                    <p>Desserts</p>
+                </a>
+                <a href="menu.html" class="category-card">
+                    <span class="category-icon">🥤</span>
+                    <p>Drinks</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== TODAY'S SPECIALS ===== -->
+        <!-- id="specials" lets the "Today's Specials" button jump here -->
+        <section class="section specials" id="specials">
+            <h2 class="section-title">Today's Specials</h2>
+            <div class="specials-grid">
+
+                <article class="dish-card">
+                    <img src="images/margherita-pizza.jpg" alt="Margherita pizza">
+                    <div class="dish-info">
+                        <h3>Margherita Pizza</h3>
+                        <p>Classic pizza with tomato sauce, mozzarella and fresh basil.</p>
+                        <div class="dish-bottom">
+                            <span class="price">₹299</span>
+                            <a href="menu.html" class="btn btn-small">Order</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <img src="images/paneer-tikka.jpg" alt="Paneer tikka">
+                    <div class="dish-info">
+                        <h3>Paneer Tikka</h3>
+                        <p>Smoky grilled paneer cubes marinated in spicy yoghurt.</p>
+                        <div class="dish-bottom">
+                            <span class="price">₹249</span>
+                            <a href="menu.html" class="btn btn-small">Order</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <img src="images/chicken-burger.jpg" alt="Crispy chicken burger">
+                    <div class="dish-info">
+                        <h3>Crispy Chicken Burger</h3>
+                        <p>Crunchy fried chicken, lettuce and our special sauce.</p>
+                        <div class="dish-bottom">
+                            <span class="price">₹199</span>
+                            <a href="menu.html" class="btn btn-small">Order</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== HOW IT WORKS ===== -->
+        <section class="section how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Choose your food</h3>
+                    <p>Browse the menu, search for a dish or filter by category.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Add to cart</h3>
+                    <p>Pick the quantity you want and see your total update instantly.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Place your order</h3>
+                    <p>Fill in your details and we'll deliver it hot to your door.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo">Crave<span>Cart</span></a>
+                <p>Good food, delivered fast.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>+91 98765 43210</p>
+                <p>hello@cravecart.com</p>
+                <p>Open daily: 10 AM - 11 PM</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 CraveCart. Made as a web development capstone project.</p>
+    </footer>
 
     <script src="js/main.js"></script>
 </body>
