@@ -1,0 +1,296 @@
+/* =========================================================
+   track.css - styles only used on the Order tracking page
+   ========================================================= */
+
+.track-body {
+    background: var(--surface);
+}
+
+.track-hero {
+    padding: 40px var(--page-padding) 48px;
+    background: var(--turmeric);
+}
+
+.order-id {
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.track-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    margin: 4px 0 6px;
+}
+
+.eta {
+    font-size: 1.25rem;
+}
+
+.eta strong {
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.demo-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
+.skip-btn {
+    padding: 4px 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.track-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 24px var(--page-padding) 64px;
+    margin-top: -24px;       /* overlaps the yellow banner a little */
+}
+
+/* ----- Map ----- */
+.map-panel {
+    padding: 12px;
+}
+
+.map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #F1ECE6;
+}
+
+.map .blocks rect { fill: #E6DFD7; }
+.map .park { fill: #D7E5D2; }
+
+.map .roads path {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 18;
+}
+
+.route-base {
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 4;
+    stroke-dasharray: 2 10;
+    stroke-linecap: round;
+    opacity: 0.5;
+}
+
+.route-done {
+    fill: none;
+    stroke: var(--chilli);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pin circle {
+    fill: var(--white);
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+.pin text,
+.rider text {
+    font-size: 16px;
+}
+
+.rider > circle:not(.rider-ring) {
+    fill: var(--turmeric);
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+/* A soft ring that pulses around the rider */
+.rider-ring {
+    fill: var(--turmeric);
+    opacity: 0.35;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring 1.6s ease-out infinite;
+}
+
+@keyframes ring {
+    from { transform: scale(0.7); opacity: 0.5; }
+    to { transform: scale(1.6); opacity: 0; }
+}
+
+/* ----- Stages ----- */
+.stages {
+    list-style: none;
+}
+
+.stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: 14px;
+    padding-bottom: 22px;
+    color: var(--ink-soft);
+}
+
+/* The line connecting the dots */
+.stage:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 24px;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+}
+
+.stage.is-done:not(:last-child)::before {
+    background: var(--leaf);
+}
+
+.stage-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.stage.is-done .stage-dot {
+    border-color: var(--leaf);
+    background: var(--leaf);
+}
+
+/* A tick drawn with two borders */
+.stage.is-done .stage-dot::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.stage.is-current {
+    color: var(--ink);
+}
+
+.stage.is-current .stage-dot {
+    border-color: var(--chilli);
+    box-shadow: 0 0 0 4px rgba(198, 47, 30, 0.15);
+}
+
+.stage.is-done { color: var(--ink); }
+
+.stage strong { display: block; }
+
+.stage p { font-size: 0.95rem; }
+
+.stage-time {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+/* ----- Rating ----- */
+.stars {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.star {
+    padding: 4px;
+    border: none;
+    background: none;
+    color: var(--line);
+    transition: color 120ms ease;
+}
+
+.star .icon {
+    width: 36px;
+    height: 36px;
+}
+
+.star.is-on { color: var(--turmeric); }
+
+.rate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ----- Receipt ----- */
+.receipt {
+    border-radius: 4px;
+    box-shadow: var(--shadow-paper);
+}
+
+.receipt-items {
+    list-style: none;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 2px dashed var(--line);
+}
+
+.receipt-items li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+}
+
+.bill-discount { color: var(--leaf); font-weight: 600; }
+
+.bill-total {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--line);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.receipt-meta {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+/* ----- Confetti canvas covers the screen but never blocks clicks ----- */
+.confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ----- Phones ----- */
+@media (max-width: 860px) {
+    .track-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
